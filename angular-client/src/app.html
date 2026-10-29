@@ -1,0 +1,230 @@
+<header>
+  <a href="/" class="brand">ATLAS<span>GESTION COMMERCIALE</span></a
+  ><span class="edition">TP 02 / SPRING CLOUD</span>
+</header>
+<main>
+  <div class="intro">
+    <p>ESPACE DE GESTION</p>
+    <h1>Votre activité, en clair.</h1>
+    <span>Clients, catalogue et facturation.</span>
+  </div>
+  <nav aria-label="Navigation principale">
+    @for(tab of tabs; track tab){<button
+      [class.active]="view()===tab"
+      (click)="view.set(tab); error.set('')"
+    >
+      {{tab}}</button
+    >}
+  </nav>
+  @if(error()){
+  <p role="alert" class="error">{{error()}}</p>
+  } @if(loading()){
+  <p role="status">Chargement…</p>
+  } @if(view()==='Clients'){
+  <section>
+    <h2>Répertoire clients <small>{{customers().length}} contacts</small></h2>
+    <form #cf="ngForm" (ngSubmit)="saveCustomer()">
+      <label>Nom<input name="name" [(ngModel)]="contact.name" required /></label
+      ><label
+        >Email<input
+          name="email"
+          type="email"
+          [(ngModel)]="contact.email"
+          required
+          email /></label
+      ><button [disabled]="cf.invalid || busy()">
+        {{contact.id ? 'Enregistrer' : 'Ajouter un client'}}</button
+      ><button type="button" (click)="contact={name:'',email:''}">
+        Annuler
+      </button>
+    </form>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(c of customers();track c.id){
+          <tr>
+            <td>{{c.name}}</td>
+            <td>{{c.email}}</td>
+            <td>
+              <button (click)="editCustomer(c)">Modifier</button
+              ><button (click)="remove('/api/customers/'+c.id)">
+                Supprimer</button
+              ><button (click)="filterCustomer=c.id; view.set('Factures')">
+                Factures
+              </button>
+            </td>
+          </tr>
+          }@empty{
+          <tr>
+            <td colspan="3">Aucun client enregistré.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  } @if(view()==='Produits'){
+  <section>
+    <h2>Catalogue <small>{{products().length}} références</small></h2>
+    <form #pf="ngForm" (ngSubmit)="saveProduct()">
+      <label
+        >Désignation<input
+          name="label"
+          [(ngModel)]="article.name"
+          required /></label
+      ><label
+        >Prix (MAD)<input
+          name="price"
+          type="number"
+          [(ngModel)]="article.price"
+          min="0"
+          required /></label
+      ><label
+        >Stock<input
+          name="stock"
+          type="number"
+          [(ngModel)]="article.quantity"
+          min="0"
+          step="1"
+          required /></label
+      ><button [disabled]="pf.invalid || busy()">
+        {{article.id ? 'Enregistrer' : 'Ajouter un produit'}}</button
+      ><button type="button" (click)="resetProduct()">Annuler</button>
+    </form>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Prix</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(p of products();track p.id){
+          <tr>
+            <td>{{p.name}}</td>
+            <td>{{p.price | number:'1.2-2'}} MAD</td>
+            <td>{{p.quantity}}</td>
+            <td>
+              <button (click)="editProduct(p)">Modifier</button
+              ><button (click)="remove('/api/products/'+p.id)">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+          }@empty{
+          <tr>
+            <td colspan="4">Le catalogue est vide.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  } @if(view()==='Factures'){
+  <section>
+    <h2>Facturation</h2>
+    <form #bf="ngForm" (ngSubmit)="createInvoice()">
+      <label
+        >Client<select name="buyer" [(ngModel)]="buyer" required>
+          <option [ngValue]="null">Choisir un client</option>
+          @for(c of customers();track c.id){
+          <option [ngValue]="c.id">{{c.name}}</option>
+          }
+        </select></label
+      >
+      @for(line of lines; track $index; let i=$index){<label
+        >Produit<select
+          [name]="'product'+i"
+          [(ngModel)]="line.productId"
+          required
+        >
+          <option value="">Choisir un produit</option>
+          @for(p of products();track p.id){
+          <option [value]="p.id">{{p.name}}</option>
+          }
+        </select></label
+      ><label
+        >Quantité<input
+          [name]="'qty'+i"
+          type="number"
+          min="1"
+          step="1"
+          [(ngModel)]="line.quantity"
+          required /></label
+      ><button
+        type="button"
+        [disabled]="lines.length===1"
+        (click)="lines.splice(i,1)"
+      >
+        Retirer</button
+      >}
+      <button type="button" (click)="lines.push({productId:'',quantity:1})">
+        Ajouter une ligne</button
+      ><button [disabled]="bf.invalid || busy()">Créer la facture</button>
+    </form>
+    <label
+      >Filtrer par client<select [(ngModel)]="filterCustomer">
+        <option [ngValue]="null">Tous les clients</option>
+        @for(c of customers();track c.id){
+        <option [ngValue]="c.id">{{c.name}}</option>
+        }
+      </select></label
+    >
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Facture</th>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(b of filteredInvoices();track b.id){
+          <tr>
+            <td>FAC-{{b.id}}</td>
+            <td>{{b.billingDate | date:'dd/MM/yyyy'}}</td>
+            <td>{{customerName(b.customerId)}}</td>
+            <td>{{total(b) | number:'1.2-2'}} MAD</td>
+            <td><button (click)="detail(b.id)">Consulter</button></td>
+          </tr>
+          }@empty{
+          <tr>
+            <td colspan="5">Aucune facture. Créez la première ci-dessus.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  @if(selected();as bill){
+  <section class="invoice">
+    <button class="close" (click)="selected.set(null)">Fermer</button>
+    <p>DOCUMENT DE FACTURATION</p>
+    <h2>Facture FAC-{{bill.id}}</h2>
+    <p>{{bill.customer?.name}} · {{bill.customer?.email}}</p>
+    @for(line of bill.productItems;track $index){
+    <div class="line">
+      <span>{{line.product?.name}} × {{line.quantity}}</span
+      ><strong>{{line.unitPrice*line.quantity | number:'1.2-2'}} MAD</strong>
+    </div>
+    }
+    <div class="line total">
+      <span>Total</span><strong>{{total(bill) | number:'1.2-2'}} MAD</strong>
+    </div>
+  </section>
+  }}
+  <footer>Atlas / Microservices · Ahmed Douyry</footer>
+</main>
