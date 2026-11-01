@@ -6,7 +6,7 @@ Application pédagogique de gestion des clients, produits et factures. Java 21, 
 
 Adaptation explicite du projet de [Mohamed Youssfi](https://github.com/mohamedYoussfi/micro-services-app), référence `483a1e76a14ea66921ec84d3f42a4f1e540959aa`. Les entités, repositories, projections et clients Feign reprennent sa structure pédagogique. Les noms et données sont personnalisés ; cela ne constitue pas une revendication de création entièrement originale.
 
-Les dates des commits entre le 21 septembre et le 1er novembre 2026 sont **reconstituées à la demande de l'auteur pour organiser les étapes pédagogiques**. Elles ne représentent pas les dates réelles de réalisation. Adaptation préparée le 2 décembre 2026 avec assistance IA.
+Les dates des commits entre le 21 septembre et le 1er novembre 2026 sont **reconstituées à la demande de l'auteur pour organiser les étapes pédagogiques**. Elles ne représentent pas les dates réelles de réalisation. Adaptation préparée les 2 et 4 décembre 2026 avec assistance IA.
 
 Ressources du cours : [partie 1](https://www.youtube.com/watch?v=kOVHzN8I8e8), [partie 2](https://www.youtube.com/watch?v=-iM3J_mgqlM), [configuration](https://www.youtube.com/watch?v=-G2rcLMO1gQ). Le code du dépôt a été examiné ; les vidéos ne sont pas une source de validation exécutée.
 
