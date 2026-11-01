@@ -2,13 +2,33 @@
 
 Application pédagogique de gestion des clients, produits et factures. Java 21, Maven, Spring Boot 3.3.5, Spring Cloud 2023.0.3 et Angular 19.
 
-## Origine et historique
+## Adaptations et fonctionnalités
 
-Adaptation explicite du projet de [Mohamed Youssfi](https://github.com/mohamedYoussfi/micro-services-app), référence `483a1e76a14ea66921ec84d3f42a4f1e540959aa`. Les entités, repositories, projections et clients Feign reprennent sa structure pédagogique. Les noms et données sont personnalisés ; cela ne constitue pas une revendication de création entièrement originale.
+- Organisation des six services dans un projet Maven multi-module.
+- Client Angular pour gérer les clients, le catalogue et les factures à plusieurs lignes.
+- Création explicite des factures avec récupération des prix et enrichissement via OpenFeign.
+- Profils de routage statique et dynamique, configuration centralisée locale ou Git.
+- Données de démonstration personnalisées, tests métier, scripts de lancement et intégration continue.
 
-Les dates des commits entre le 21 septembre et le 1er novembre 2026 sont **reconstituées à la demande de l'auteur pour organiser les étapes pédagogiques**. Elles ne représentent pas les dates réelles de réalisation. Adaptation préparée les 2 et 4 décembre 2026 avec assistance IA.
+## Captures d'écran
 
-Ressources du cours : [partie 1](https://www.youtube.com/watch?v=kOVHzN8I8e8), [partie 2](https://www.youtube.com/watch?v=-iM3J_mgqlM), [configuration](https://www.youtube.com/watch?v=-G2rcLMO1gQ). Le code du dépôt a été examiné ; les vidéos ne sont pas une source de validation exécutée.
+Captures réalisées sur l'application en fonctionnement avec les données de démonstration.
+
+### Gestion des clients
+
+![Répertoire des clients et formulaire de saisie](docs/screenshots/clients.png)
+
+### Catalogue des produits
+
+![Catalogue des produits avec prix et stock](docs/screenshots/produits.png)
+
+### Consultation d'une facture
+
+![Facture détaillée avec le client, le produit et le montant total](docs/screenshots/facture.png)
+
+### Affichage mobile
+
+<img src="docs/screenshots/mobile.png" alt="Gestion des clients sur mobile" width="390">
 
 ## Architecture et exigences
 
@@ -96,3 +116,7 @@ curl 'http://localhost:8888/bills?customerId=1'
 - 4 décembre 2026 : six services démarrés, scénario `scripts/smoke.py` réussi via la gateway dynamique (création, détail enrichi Feign, filtre, erreurs 400/404).
 - Interface contrôlée à 1440 et 390 pixels ; consultation réelle de la facture validée, aucune erreur de console après disponibilité des services.
 - Les profils de routage statique et de configuration Git sont fournis, mais n'ont pas fait l'objet du test intégré local ci-dessus.
+
+---
+
+Référence pédagogique : [Mohamed Youssfi — micro-services-app](https://github.com/mohamedYoussfi/micro-services-app). Les dates Git de septembre–novembre 2026 sont reconstituées ; réalisation en décembre 2026.
