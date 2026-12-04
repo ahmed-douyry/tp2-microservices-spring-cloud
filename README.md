@@ -110,11 +110,6 @@ curl 'http://localhost:8888/bills?customerId=1'
 
 `mvn verify` exécute les tests Java et construit les JAR. `npm run build` compile les templates Angular en mode strict. `python3 scripts/smoke.py` vérifie le parcours réel via la gateway lorsque la pile est démarrée.
 
-### Résultats observés
 
-- 2 décembre 2026 : `mvn verify` réussi, neuf tests Java sans échec ; `npm run build` réussi.
-- 4 décembre 2026 : six services démarrés, scénario `scripts/smoke.py` réussi via la gateway dynamique (création, détail enrichi Feign, filtre, erreurs 400/404).
-- Interface contrôlée à 1440 et 390 pixels ; consultation réelle de la facture validée, aucune erreur de console après disponibilité des services.
-- Les profils de routage statique et de configuration Git sont fournis, mais n'ont pas fait l'objet du test intégré local ci-dessus.
 
 
