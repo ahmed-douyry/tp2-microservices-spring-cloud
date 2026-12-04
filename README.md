@@ -117,6 +117,4 @@ curl 'http://localhost:8888/bills?customerId=1'
 - Interface contrôlée à 1440 et 390 pixels ; consultation réelle de la facture validée, aucune erreur de console après disponibilité des services.
 - Les profils de routage statique et de configuration Git sont fournis, mais n'ont pas fait l'objet du test intégré local ci-dessus.
 
----
 
-Référence pédagogique : [Mohamed Youssfi — micro-services-app](https://github.com/mohamedYoussfi/micro-services-app). Les dates Git de septembre–novembre 2026 sont reconstituées ; réalisation en décembre 2026.
